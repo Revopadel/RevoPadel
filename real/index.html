@@ -995,7 +995,7 @@ function vRanking(){var per=S.rkPeriod||'mes',rows=S.rank&&S.rank[per],me=S.user
 function vPartidos(){var rk=S.pview==='ranking';
   var h='<h2 style="margin-top:4px">'+(rk?'Ranking del club':'Partidos abiertos')+'</h2><div class="seg" style="margin:10px 0 0"><button data-act="pview" data-v="abiertos" class="'+(rk?'':'on')+'">Partidos abiertos</button><button data-act="pview" data-v="ranking" class="'+(rk?'on':'')+'">Ranking</button></div>';
   if(rk)return h+vRanking();
-  h+='<p class="muted small" style="margin:10px 0 0">Partidos del Olimpo a los que les falta gente. Apúntate y habla con el resto en el chat.</p>';
+  h+='<p class="muted small" style="margin:10px 0 0">Partidos del '+esc(S.club&&S.club.name||'club')+' a los que les falta gente. Apúntate y habla con el resto en el chat.</p>';
   if(!S.loaded.partidos)return h+skel(3);
   var list=S.open.filter(function(b){return b.booking_players.length<court(b.court_id).size||b.booking_players.some(function(p){return p.user_id===S.user.id;});});
   if(!list.length)return h+emptyState('No hay partidos abiertos ahora mismo.<br>Abre tú el primero y que se apunte el club.','Reservar y abrir uno','reservar');
@@ -1499,7 +1499,7 @@ var A={
   admin:function(el){S.sheet={type:'admin',kind:el.dataset.k,court:el.dataset.court,start:+el.dataset.v};renderSheet();var i=document.getElementById('a-label');if(i)i.focus();},
   share:function(el){var b=S.match,ct=court(b.court_id),faltan=ct.size-b.booking_players.length;
     var link=location.origin+location.pathname+'#p='+el.dataset.v;
-    var msg='¿Te apuntas? Partido en el Olimpo, '+dayLong(b.day).toLowerCase()+' a las '+hm(b.start_min)+' en la '+ct.name+(b.lvl_min!=null?' (nivel '+lvl(b.lvl_min)+'–'+lvl(b.lvl_max)+')':'')+'. Falta'+(faltan>1?'n ':' ')+faltan+'. Apúntate aquí: '+link;
+    var msg='¿Te apuntas? Partido en el '+(S.club&&S.club.name||'club')+', '+dayLong(b.day).toLowerCase()+' a las '+hm(b.start_min)+' en la '+ct.name+(b.lvl_min!=null?' (nivel '+lvl(b.lvl_min)+'–'+lvl(b.lvl_max)+')':'')+'. Falta'+(faltan>1?'n ':' ')+faltan+'. Apúntate aquí: '+link;
     window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');},
   cobros:function(){S.busy=false;S.sheet={type:'stripeKey'};renderSheet();},
   quitarClave:async function(){if(!S.sheet||!S.sheet.sure){S.sheet={type:'stripeKey',sure:true};toast('Pulsa otra vez para confirmar: se dejará de poder pagar online',true);return;}
