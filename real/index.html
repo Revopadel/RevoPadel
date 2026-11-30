@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#050506">
+<script>
+(function(){var t='oscuro';try{t=localStorage.getItem('revo-tema')||'oscuro';}catch(e){}
+  function aplica(){var claro=t==='claro'||(t==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches);
+    document.documentElement.setAttribute('data-theme',claro?'light':'dark');
+    var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',claro?'#F2F3F5':'#050506');}
+  window.revoTema=function(nt){if(nt){t=nt;try{localStorage.setItem('revo-tema',nt);}catch(e){}}aplica();return t;};
+  aplica();try{matchMedia('(prefers-color-scheme: light)').addEventListener('change',function(){if(t==='auto')aplica();});}catch(e){}})();
+</script>
 <meta name="robots" content="noindex">
 <link rel="icon" href="../icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -619,10 +627,129 @@ button.cv-spot{cursor:pointer}
 .pc-lvl.long b{font-size:26px}
 .qres.long{font-size:56px}
 .lvrow{align-items:center}
+
+
+/* ===== MODO CLARO (generado) ===== */
+html[data-theme="light"]{--bg:#F2F3F5;--surface:#FFFFFF;--surface2:#ECEEF1;--ink:#121417;--muted:#5B626D;--line:#D9DDE3;--accent:#2F5BD3;--hero:#FFFFFF;--bad:#DC2626;--ok:#15803D;--warn:#B45309;color-scheme:light}
+html[data-theme="light"] .tag{background:#DEE7F7}
+html[data-theme="light"] .tag.lime{background:#EFF7E0;color:#557000}
+html[data-theme="light"] .tag.warn{background:#F7F0DD}
+@media (min-width:900px){html[data-theme="light"] body .tabs button.on{background:#E9EFF7}}
+html[data-theme="light"] .board thead th{background:#ECF0F7}
+html[data-theme="light"] .board td.bc{border-bottom:1px solid #E9EFF7}
+html[data-theme="light"] .bc.app .bk{background:#D7E1F7}
+html[data-theme="light"] .bc.app.pend .bk{background:#F7F2E6}
+html[data-theme="light"] .bc.tel .bk{background:#F0F7E5}
+html[data-theme="light"] .bc.blk .bk{background:repeating-linear-gradient(135deg,#EAEFF7,#EAEFF7 8px,#ECF0F7 8px,#ECF0F7 16px);border-color:#E7EDF7}
+html[data-theme="light"] .bc.past{background:repeating-linear-gradient(135deg,transparent,transparent 6px,rgba(18,20,23,0.017) 6px,rgba(18,20,23,0.017) 12px)}
+html[data-theme="light"] .bfree button:first-child{color:#557000}
+html[data-theme="light"] .bfree button:hover{background:#E9EFF7}
+html[data-theme="light"] .lg.app{background:#D7E1F7}
+html[data-theme="light"] .lg.pend{background:#F7F2E6}
+html[data-theme="light"] .lg.tel{background:#F0F7E5}
+html[data-theme="light"] .lg.blk{background:#EAEFF7;border-color:#E7EDF7}
+@media (prefers-reduced-motion:no-preference){html[data-theme="light"] body .btn:not(.btn-line):not(.btn-danger):not(:disabled){background-image:linear-gradient(110deg,transparent 35%,rgba(18,20,23,0.238) 50%,transparent 65%)}}
+@media (hover:hover){html[data-theme="light"] button.card:hover,html[data-theme="light"] .courts .card:hover{box-shadow:0 10px 26px rgba(18,20,23,0.017)}}
+html[data-theme="light"] .lvnum{color:#557000}
+html[data-theme="light"] .qopt.on{color:#557000}
+html[data-theme="light"] .qres{color:#557000}
+html[data-theme="light"] .mephoto .av.big{box-shadow:0 0 0 3px rgba(212,240,74,.35),0 10px 24px -10px rgba(18,20,23,0.039)}
+html[data-theme="light"] .avload{background:rgba(242,243,245,.6)}
+html[data-theme="light"] .friends{color:#557000}
+html[data-theme="light"] code{background:rgba(18,20,23,0.06)}
+html[data-theme="light"] .fixtag{background:#E1E7F7}
+html[data-theme="light"] .pushcard{border-color:#EEF7D5}
+html[data-theme="light"] .cdtag{background:#DEE7F7}
+html[data-theme="light"] .cdbox{background:rgba(242,243,245,0.055)}
+html[data-theme="light"] .btn-blue{color:#E8EEF7}
+html[data-theme="light"] .btn-danger{background:#F7DFE0;border:1px solid #F7D5D8}
+html[data-theme="light"] .slot.free{color:#557000}
+html[data-theme="light"] .tabs{background:#EFF2F7}
+html[data-theme="light"] .tabs button.on{color:#557000}
+html[data-theme="light"] .sheet-bg{background:rgba(242,243,245,0.132)}
+html[data-theme="light"] .msg.me{background:#D8E1F7}
+html[data-theme="light"] .toast.bad{color:#F7E1E1}
+html[data-theme="light"] .paystate.ok{border-color:#D4F7E0}
+html[data-theme="light"] .inst{box-shadow:0 12px 30px rgba(18,20,23,0.022)}
+html[data-theme="light"] .clubav{color:#557000}
+html[data-theme="light"] .hero{border:1px solid #DAE4F7}
+html[data-theme="light"]{--glass:rgba(255,255,255,.86);--glass-line:rgba(18,20,23,.09);--hi:rgba(255,255,255,.9)}
+html[data-theme="light"] .top{background:linear-gradient(180deg,rgba(242,243,245,.92),rgba(242,243,245,.72))}
+html[data-theme="light"] .card{background:linear-gradient(180deg,rgba(18,20,23,0.03),rgba(18,20,23,0.0) 40%),var(--surface);box-shadow:inset 0 1px 0 var(--hi),0 10px 30px -18px rgba(18,20,23,0.039)}
+html[data-theme="light"] .btn{box-shadow:inset 0 1px 0 rgba(18,20,23,0.383),0 8px 22px -10px rgba(212,240,74,.55)}
+html[data-theme="light"] .btn-line{background-color:rgba(18,20,23,0.025)}
+html[data-theme="light"] .btn-blue{box-shadow:inset 0 1px 0 rgba(18,20,23,0.297),0 8px 22px -10px rgba(91,140,255,.6)}
+html[data-theme="light"] .input{background:rgba(18,20,23,0.034)}
+html[data-theme="light"] .seg{background:rgba(18,20,23,0.034)}
+html[data-theme="light"] .seg button.on{background:linear-gradient(180deg,rgba(18,20,23,0.085),rgba(18,20,23,0.034));box-shadow:inset 0 1px 0 var(--hi),0 4px 12px -6px rgba(18,20,23,0.034)}
+html[data-theme="light"] .day{background:rgba(18,20,23,0.03)}
+html[data-theme="light"] .slot{background:rgba(18,20,23,0.03)}
+html[data-theme="light"] .slot.taken,html[data-theme="light"] .slot.past{border:1px dashed rgba(18,20,23,0.068)}
+html[data-theme="light"] .pl{background:rgba(18,20,23,0.034)}
+html[data-theme="light"] .sheet-bg{background:rgba(242,243,245,.55)}
+html[data-theme="light"] .sheet{background:linear-gradient(180deg,rgba(18,20,23,0.034),rgba(18,20,23,0.0) 120px),#EDF1F7;box-shadow:0 -20px 60px -20px rgba(18,20,23,0.039)}
+html[data-theme="light"] .sheet .grab{background:rgba(18,20,23,0.153)}
+html[data-theme="light"] .toast{box-shadow:0 12px 30px -10px rgba(18,20,23,0.034)}
+html[data-theme="light"] .toast.bad{color:#F7E1E3}
+@media (max-width:899px){html[data-theme="light"] .tabs{background:rgba(242,243,245,.78);box-shadow:inset 0 1px 0 var(--hi),0 18px 40px -12px rgba(18,20,23,0.041)}}
+@media (max-width:899px){html[data-theme="light"] .tabs button.on{color:#557000}}
+@media (min-width:900px){html[data-theme="light"] body .tabs{background:rgba(242,243,245,.72)}}
+html[data-theme="light"] .home-next.none{background:rgba(18,20,23,0.025)}
+html[data-theme="light"] .hn-when{background:rgba(242,243,245,.45)}
+html[data-theme="light"] .hn-when small{color:#557000}
+html[data-theme="light"] .chip{background:rgba(18,20,23,0.034)}
+html[data-theme="light"] .chip.free b{color:#557000}
+html[data-theme="light"] .mc-when{background:rgba(18,20,23,0.038)}
+html[data-theme="light"] .mc-when em{color:#557000}
+html[data-theme="light"] .skel i{background:linear-gradient(90deg,rgba(18,20,23,0.043) 25%,rgba(18,20,23,0.102) 50%,rgba(18,20,23,0.043) 75%)}
+html[data-theme="light"] .seat{box-shadow:0 0 0 2px rgba(18,20,23,0.068)}
+html[data-theme="light"] .pchip{background:rgba(18,20,23,0.043);border:1px solid rgba(18,20,23,0.06)}
+html[data-theme="light"] .pcard{background:radial-gradient(120% 70% at 50% 0%,rgba(212,240,74,.20),rgba(212,240,74,0) 60%),linear-gradient(160deg,#EAEFF7 0%,#F0F3F7 70%);box-shadow:0 18px 40px -22px rgba(212,240,74,.45),inset 0 1px 0 rgba(18,20,23,0.051)}
+html[data-theme="light"] .pcard:before{background:repeating-linear-gradient(115deg,rgba(18,20,23,0.021) 0 2px,transparent 2px 9px)}
+html[data-theme="light"] .pc-lvl b{color:#557000}
+html[data-theme="light"] .pc-club{background:rgba(18,20,23,0.043)}
+html[data-theme="light"] .pc-photo .av.big{box-shadow:0 0 0 3px var(--lime),0 0 0 8px rgba(212,240,74,.12),0 16px 30px -12px rgba(18,20,23,0.044)}
+html[data-theme="light"] .pc-sub{color:#557000}
+html[data-theme="light"] .pc-stats{border-top:1px solid rgba(18,20,23,0.068)}
+html[data-theme="light"] .pc-stat+.pc-stat{border-left:1px solid rgba(18,20,23,0.051)}
+html[data-theme="light"] .badge{background:rgba(18,20,23,0.025);border:1px dashed rgba(18,20,23,0.068)}
+html[data-theme="light"] .badge .bi{background:rgba(18,20,23,0.043)}
+html[data-theme="light"] .resbox.win .resh{color:#557000}
+html[data-theme="light"] .rkme-pos{color:#557000}
+html[data-theme="light"] .pod{background:linear-gradient(180deg,rgba(18,20,23,0.051),rgba(18,20,23,0.009))}
+html[data-theme="light"] .pod i{color:#F4F7F1}
+html[data-theme="light"] .pod.me b{color:#557000}
+html[data-theme="light"] .rkrow{background:rgba(18,20,23,0.025);border:1px solid rgba(18,20,23,0.043)}
+html[data-theme="light"] .pc-club.rank{color:#557000}
+html[data-theme="light"] .hero{border-color:rgba(18,20,23,0.068)!important;background:radial-gradient(420px 220px at 100% 0%,rgba(212,240,74,.10),transparent 70%),radial-gradient(300px 200px at 0% 100%,rgba(18,20,23,0.034),transparent 70%),var(--hero)!important;box-shadow:inset 0 1px 0 var(--hi),0 20px 40px -24px rgba(18,20,23,0.044)!important}
+html[data-theme="light"] .home-next{background:radial-gradient(300px 160px at 100% 0%,rgba(212,240,74,.12),transparent 70%),linear-gradient(160deg,#F4F5F7,#F5F6F7)!important}
+html[data-theme="light"] .tabs{background:#F5F6F7}
+html[data-theme="light"] body .tabs button.on{background:#F4F5F7}
+html[data-theme="light"] .board thead th{background:#F5F6F7}
+html[data-theme="light"] .msg.me{background:#F1F3F7}
+html[data-theme="light"] .pcard{background:radial-gradient(120% 70% at 50% 0%,rgba(212,240,74,.20),rgba(212,240,74,0) 60%),linear-gradient(160deg,#F4F5F7 0%,#F6F6F7 70%)!important}
+html[data-theme="light"] .tag{background:#F2F4F7}
+html[data-theme="light"] .cdtag{background:#F2F4F7}
+html[data-theme="light"] .fixtag{background:#F2F4F7}
+html[data-theme="light"] .beta{border:1px solid rgba(18,20,23,0.102)}
+html[data-theme="light"] .auth-hero{background:radial-gradient(500px 300px at 110% 20%,rgba(212,240,74,.14),transparent 65%),linear-gradient(180deg,#F5F6F7 0%,#F6F6F7 100%);border-bottom:1px solid rgba(18,20,23,0.051)}
+html[data-theme="light"] .auth-h span{color:#557000}
+html[data-theme="light"] .auth-p{color:#3B414B}
+html[data-theme="light"] .af-ic{color:#557000}
+html[data-theme="light"] .auth-card{box-shadow:inset 0 1px 0 var(--hi),0 24px 50px -30px rgba(18,20,23,0.044)}
+html[data-theme="light"] .auth-switch .linkbtn{color:#557000}
+html[data-theme="light"] .slot.taken.watched small{color:#557000}
+html[data-theme="light"] .splash-logo,html[data-theme="light"] .loader .splash-logo,html[data-theme="light"] .top svg{color:#121417}
+html[data-theme="light"] .auth-h span,html[data-theme="light"] .pc-lvl b,html[data-theme="light"] .rkme-pos,html[data-theme="light"] .resbox.win .resh,html[data-theme="light"] .pc-sub,html[data-theme="light"] .auth-switch .linkbtn,html[data-theme="light"] .af-ic,html[data-theme="light"] .pc-club.rank{color:#557000}
+html[data-theme="light"] .seg{background:#E4E7EB;border-color:transparent}
+html[data-theme="light"] .seg button.on{background:#FFFFFF;color:var(--ink);box-shadow:0 2px 8px -3px rgba(18,20,23,.28)}
+html[data-theme="light"] .logo circle,html[data-theme="light"] .splash-logo circle{stroke:#9CB51E;stroke-width:6}
+html[data-theme="light"] .slot.free small,html[data-theme="light"] .slot.taken.watched small{color:#3F5500}
+/* ===== FIN MODO CLARO ===== */
 </style>
 </head>
 <body>
-<div id="app"><div class="splash" role="status"><svg class="splash-logo" role="img" aria-label="Revo" viewBox="0 0 400 170"><text x="0" y="142" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-style="italic" font-weight="800" font-size="164" fill="#EEF2F7" textLength="236" lengthAdjust="spacingAndGlyphs">REV</text><circle cx="320" cy="85" r="66" fill="#D4F04A"></circle><path d="M278 35C302 62 302 108 278 135M362 35C338 62 338 108 362 135" fill="none" stroke="#0A0F05" stroke-width="9" stroke-linecap="round"></path></svg><span class="splash-bar"><i></i></span></div></div>
+<div id="app"><div class="splash" role="status"><svg class="splash-logo" role="img" aria-label="Revo" viewBox="0 0 400 170"><text x="0" y="142" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-style="italic" font-weight="800" font-size="164" fill="currentColor" textLength="236" lengthAdjust="spacingAndGlyphs">REV</text><circle cx="320" cy="85" r="66" fill="#D4F04A"></circle><path d="M278 35C302 62 302 108 278 135M362 35C338 62 338 108 362 135" fill="none" stroke="#0A0F05" stroke-width="9" stroke-linecap="round"></path></svg><span class="splash-bar"><i></i></span></div></div>
 <div id="sheet"></div>
 <div id="inst"></div>
 <nav class="tabs" id="tabs" hidden><div id="tabsIn"></div></nav>
@@ -873,7 +1000,7 @@ function header(){return '<div class="top"><svg class="logo" role="img" aria-lab
 function render(anim){
   var app=document.getElementById('app'),tabs=document.getElementById('tabs');
   app.classList.remove('enter');
-  if(S.loading){app.innerHTML='<div class="loader" role="status"><svg class="splash-logo" role="img" aria-label="Revo" viewBox="0 0 400 170"><text x="0" y="142" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-style="italic" font-weight="800" font-size="164" fill="#EEF2F7" textLength="236" lengthAdjust="spacingAndGlyphs">REV</text><circle cx="320" cy="85" r="66" fill="#D4F04A"></circle><path d="M278 35C302 62 302 108 278 135M362 35C338 62 338 108 362 135" fill="none" stroke="#0A0F05" stroke-width="9" stroke-linecap="round"></path></svg><div class="ballw"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#D4F04A"/><path d="M4.5 5.5c3.5 3 3.5 10 0 13M19.5 5.5c-3.5 3-3.5 10 0 13" fill="none" stroke="#0A0F05" stroke-width="1.6" stroke-linecap="round"/></svg><i></i></div>Preparando tus pistas…</div>';tabs.hidden=true;return;}
+  if(S.loading){app.innerHTML='<div class="loader" role="status"><svg class="splash-logo" role="img" aria-label="Revo" viewBox="0 0 400 170"><text x="0" y="142" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-style="italic" font-weight="800" font-size="164" fill="currentColor" textLength="236" lengthAdjust="spacingAndGlyphs">REV</text><circle cx="320" cy="85" r="66" fill="#D4F04A"></circle><path d="M278 35C302 62 302 108 278 135M362 35C338 62 338 108 362 135" fill="none" stroke="#0A0F05" stroke-width="9" stroke-linecap="round"></path></svg><div class="ballw"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#D4F04A"/><path d="M4.5 5.5c3.5 3 3.5 10 0 13M19.5 5.5c-3.5 3-3.5 10 0 13" fill="none" stroke="#0A0F05" stroke-width="1.6" stroke-linecap="round"/></svg><i></i></div>Preparando tus pistas…</div>';tabs.hidden=true;return;}
   if(!S.user){app.innerHTML=vAuth();tabs.hidden=true;renderSheet();return;}
   if(!S.club){app.innerHTML=header()+'<div class="card"><b>No se ha podido cargar el club.</b><p class="muted small">Revisa tu conexión.</p><button class="btn btn-block" data-act="retry">Reintentar</button></div>';tabs.hidden=true;return;}
   var keys=['reservar','partidos','mias','perfil'];if(S.admin)keys.splice(3,0,'club');
@@ -1044,6 +1171,8 @@ function vPerfil(){var me=S.me,opts=lvlOpts(me.level),L=lvlInfo(me.level),st=S.s
   '<div class="lvlhint" id="p-hint" aria-live="polite">'+lvlHint(me.level)+'</div><div class="row" style="gap:16px;flex-wrap:wrap"><button type="button" class="linkbtn" data-act="quizGo">Hacer el test de nivel</button><button type="button" class="linkbtn" data-act="levels">Ver la guía</button></div></div>'+
   '<button class="btn" type="submit">Guardar</button></form></details>'+
   '<h3 class="sect">Ajustes y ayuda</h3>'+
+  (function(){var t=window.revoTema?window.revoTema():'oscuro';var b=function(v,l){return '<button type="button" data-act="tema" data-v="'+v+'" class="'+(t===v?'on':'')+'" aria-pressed="'+(t===v)+'">'+l+'</button>';};
+    return '<div class="card"><b>Apariencia</b><div class="seg" style="margin-top:10px" role="group" aria-label="Apariencia">'+b('oscuro','Oscuro')+b('claro','Claro')+b('auto','Como el móvil')+'</div></div>';})()+
   pushCard(false)+
   '<div class="card"><div class="muted small">Has entrado como</div><b>'+esc(S.user.email)+'</b>'+(S.admin?'<div style="margin-top:6px"><span class="tag lime">Administrador del Olimpo</span></div>':'')+'</div>'+
   contactCard()+
@@ -1459,6 +1588,7 @@ var A={
   pay:function(el){goPay(el.dataset.v,el.dataset.k);},
   goRank:function(){S.pview='ranking';var b=document.querySelector('[data-act=tab][data-v=partidos]');if(b)b.click();else{S.tab='partidos';render();}},
   shareStory:function(){shareStory();},
+  tema:function(el){window.revoTema(el.dataset.v);buzz();render();},
   pview:function(el){S.pview=el.dataset.v;buzz();render();if(S.pview==='ranking')loadRanking().then(render);},
   rkPeriod:function(el){S.rkPeriod=el.dataset.v;buzz();render();loadRanking().then(render);},
   resultGo:function(el){var R=S.result,b=S.match,others=b.booking_players.filter(function(p){return p.user_id!==S.user.id;}),pi=null,won=null,sc='';
