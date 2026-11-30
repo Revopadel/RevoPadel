@@ -658,8 +658,8 @@ var LEVELS=[
   {from:1,to:2.5,v:2,name:'Iniciación',d:'Estoy empezando: aprendo los golpes básicos y las paredes todavía me lían.'},
   {from:3,to:3.5,v:3,name:'5º',d:'Ya juego partidos, pero aún estoy cogiendo soltura: peloteo bien, aunque la volea y las paredes me fallan bastante.'},
   {from:4,to:4.5,v:4,name:'4º',d:'Jugador aplicado y sólido: volea, bandeja y salidas de pared con control. Remato fuerte, pero la bola se queda en la pista.'},
-  {from:5,to:5.5,v:5,name:'3º',d:'Empiezo a sacarla por 3 y a traerla por 4. Víbora, globos y bajadas de pared con intención; juego ligas.'},
-  {from:6,to:6.5,v:6,name:'2º',d:'La saco por 3 y la traigo por 4 con facilidad. Compito en torneos con buenos resultados.'},
+  {from:5,to:5.5,v:5,name:'3º',d:'Empiezo a sacarla por 3 y a traérmela. Víbora, globos y bajadas de pared con intención; juego ligas.'},
+  {from:6,to:6.5,v:6,name:'2º',d:'La saco por 3 y me la traigo con facilidad. Compito en torneos con buenos resultados.'},
   {from:7,to:7,v:7,name:'OPEN',d:'Nivel federado alto: juego torneos open o de primera.'}];
 function lvlInfo(x){x=Number(x);if(!(x>0))x=2;for(var i=0;i<LEVELS.length;i++)if(x<LEVELS[i].to+0.25)return LEVELS[i];return LEVELS[LEVELS.length-1];}
 function lvl(x){return x==null?'':lvlInfo(x).name;}
@@ -674,7 +674,7 @@ var QUIZ=[
   {q:'Cuando la bola va a la pared de fondo…',w:2,o:[['La dejo pasar o me cuesta mucho',1.5],['La devuelvo a veces, sin mucho control',2.5],['Salgo bien casi siempre',4],['Ataco desde la pared y elijo dónde mandarla',5.5]]},
   {q:'Cuando estás en la red…',w:2,o:[['Casi no subo',1.5],['Subo, pero fallo bastantes voleas',2.75],['Mi volea es sólida y la coloco',4],['Bloqueo, cambio el ritmo y defino el punto',5.5]]},
   {q:'Si te tiran un globo estando en la red…',w:2,o:[['Me cuesta: retrocedo como puedo',2],['Hago bandeja para no perder la red',4],['Bandeja o víbora con intención',5],['Remato, víbora o rulo según me convenga',6]]},
-  {q:'Cuando rematas…',w:2,o:[['No suelo rematar',2],['Remato fuerte, pero la bola se queda en la pista',4],['Empiezo a sacar alguna por 3',5],['La saco por 3 o la traigo por 4 con facilidad',6]]},
+  {q:'Cuando rematas…',w:2,o:[['No suelo rematar',2],['Remato fuerte, pero la bola se queda en la pista',4],['Empiezo a sacar alguna por 3',5],['La saco por 3 o me la traigo con facilidad',6]]},
   {q:'¿Has jugado torneos o ligas?',w:1.5,o:[['Nunca',2],['Algún torneo social o americana',3.25],['Ligas o torneos de club',4.5],['Torneos federados con buenos resultados',6]]}];
 function quizLevel(a){var sum=0,w=0;QUIZ.forEach(function(Q,i){if(a[i]!=null){sum+=Q.o[a[i]][1]*Q.w;w+=Q.w;}});
   var x=w?sum/w:3;
