@@ -655,11 +655,11 @@ function court(id){for(var i=0;i<S.courts.length;i++)if(S.courts[i].id===id)retu
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 /* Niveles por categorías (internamente se guarda un número: Iniciación 2, 5º 3, 4º 4, 3º 5, 2º 6, OPEN 7) */
 var LEVELS=[
-  {from:1,to:2.5,v:2,name:'Iniciación',d:'Estoy empezando o aguanto peloteos tranquilos, pero la volea y las paredes aún me cuestan.'},
-  {from:3,to:3.5,v:3,name:'5º',d:'Peloteo con soltura, uso las paredes y subo a la red. Remato, pero la bola se queda en la pista.'},
-  {from:4,to:4.5,v:4,name:'4º',d:'Bandeja y salidas de pared con control, juego con táctica. Remato y alguna la saco por 3.'},
-  {from:5,to:5.5,v:5,name:'3º',d:'Remato y la saco por 3 o la traigo por 4. Víbora, globos y bajadas de pared con intención.'},
-  {from:6,to:6.5,v:6,name:'2º',d:'Compito en torneos y ligas con buenos resultados. Saco y traigo remates con facilidad.'},
+  {from:1,to:2.5,v:2,name:'Iniciación',d:'Estoy empezando: aprendo los golpes básicos y las paredes todavía me lían.'},
+  {from:3,to:3.5,v:3,name:'5º',d:'Ya juego partidos, pero aún estoy cogiendo soltura: peloteo bien, aunque la volea y las paredes me fallan bastante.'},
+  {from:4,to:4.5,v:4,name:'4º',d:'Jugador aplicado y sólido: volea, bandeja y salidas de pared con control. Remato fuerte, pero la bola se queda en la pista.'},
+  {from:5,to:5.5,v:5,name:'3º',d:'Empiezo a sacarla por 3 y a traerla por 4. Víbora, globos y bajadas de pared con intención; juego ligas.'},
+  {from:6,to:6.5,v:6,name:'2º',d:'La saco por 3 y la traigo por 4 con facilidad. Compito en torneos con buenos resultados.'},
   {from:7,to:7,v:7,name:'OPEN',d:'Nivel federado alto: juego torneos open o de primera.'}];
 function lvlInfo(x){x=Number(x);if(!(x>0))x=2;for(var i=0;i<LEVELS.length;i++)if(x<LEVELS[i].to+0.25)return LEVELS[i];return LEVELS[LEVELS.length-1];}
 function lvl(x){return x==null?'':lvlInfo(x).name;}
@@ -673,13 +673,19 @@ var QUIZ=[
   {q:'¿Cuántas veces juegas a la semana?',w:.5,o:[['Alguna vez al mes',2],['Una vez',3],['Dos o tres veces',4],['Cuatro o más',5]]},
   {q:'Cuando la bola va a la pared de fondo…',w:2,o:[['La dejo pasar o me cuesta mucho',1.5],['La devuelvo a veces, sin mucho control',2.5],['Salgo bien casi siempre',4],['Ataco desde la pared y elijo dónde mandarla',5.5]]},
   {q:'Cuando estás en la red…',w:2,o:[['Casi no subo',1.5],['Subo, pero fallo bastantes voleas',2.75],['Mi volea es sólida y la coloco',4],['Bloqueo, cambio el ritmo y defino el punto',5.5]]},
-  {q:'Si te tiran un globo estando en la red…',w:2,o:[['Me cuesta: retrocedo como puedo',1.75],['Hago bandeja para no perder la red',3.5],['Bandeja o víbora con intención',5],['Remato, víbora o rulo según me convenga',6]]},
-  {q:'Cuando rematas…',w:2,o:[['No suelo rematar',1.5],['Remato, pero la bola se queda en la pista',3],['Alguna la saco por 3',4.25],['La saco por 3 o la traigo por 4 con facilidad',5.75]]},
+  {q:'Si te tiran un globo estando en la red…',w:2,o:[['Me cuesta: retrocedo como puedo',2],['Hago bandeja para no perder la red',4],['Bandeja o víbora con intención',5],['Remato, víbora o rulo según me convenga',6]]},
+  {q:'Cuando rematas…',w:2,o:[['No suelo rematar',2],['Remato fuerte, pero la bola se queda en la pista',4],['Empiezo a sacar alguna por 3',5],['La saco por 3 o la traigo por 4 con facilidad',6]]},
   {q:'¿Has jugado torneos o ligas?',w:1.5,o:[['Nunca',2],['Algún torneo social o americana',3.25],['Ligas o torneos de club',4.5],['Torneos federados con buenos resultados',6]]}];
 function quizLevel(a){var sum=0,w=0;QUIZ.forEach(function(Q,i){if(a[i]!=null){sum+=Q.o[a[i]][1]*Q.w;w+=Q.w;}});
   var x=w?sum/w:3;
-  if(a[0]===0)x=Math.min(x,2.5);else if(a[0]===1)x=Math.min(x,4);   // con poca experiencia no se pasa de cierto nivel
-  if(a[6]===3)x=Math.max(x,5);                                          // federados con resultados: al menos avanzado
+  if(a[6]===3)x=Math.max(x,5);                                          // federados con resultados: al menos 3º
+  // El remate marca la categoría: sin sacarla por 3 no se pasa de 4º; empezar a sacarla = 3º; con facilidad = 2º
+  if(a[5]!=null&&a[5]<=1)x=Math.min(x,4.5);
+  if(a[5]===2)x=Math.min(Math.max(x,5),5.5);
+  if(a[5]===3)x=Math.max(x,6);
+  if(!(a[6]===3&&a[5]===3))x=Math.min(x,6.5);                           // OPEN solo con torneos federados y remate dominado
+  if(a.every(function(v){return v===3;}))x=7;                            // todo al máximo: OPEN
+  if(a[0]===0)x=Math.min(x,2.5);else if(a[0]===1)x=Math.min(x,4);      // con poca experiencia no se pasa de cierto nivel
   return lvlSnap(Math.min(7,Math.max(1,x)));}
 function lvlOpts(sel){var cur=lvlSnap(sel);return LEVELS.map(function(L){return '<option value="'+L.v.toFixed(1)+'"'+(L.v===cur?' selected':'')+'>'+L.name+'</option>';}).join('');}
 function pname(p){return p.profiles?p.profiles.name:(p.guest_name||'Jugador');}
