@@ -615,6 +615,10 @@ button.cv-spot{cursor:pointer}
 .slot.taken[data-act]{cursor:pointer}
 .slot.taken.watched{border:1px dashed rgba(212,240,74,.55);background:rgba(212,240,74,.06)}
 .slot.taken.watched small{color:var(--lime);display:flex;align-items:center;justify-content:center;gap:3px}
+
+.pc-lvl.long b{font-size:26px}
+.qres.long{font-size:56px}
+.lvrow{align-items:center}
 </style>
 </head>
 <body>
@@ -649,20 +653,20 @@ function ppl(m){return Number(m<S.club.cut_min?S.club.price_morning:S.club.price
 function euro(x){return Number(x).toFixed(2).replace('.',',')+' €';}
 function court(id){for(var i=0;i<S.courts.length;i++)if(S.courts[i].id===id)return S.courts[i];return {name:'Pista',size:4};}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-function lvl(x){return x==null?'':Number(x).toFixed(1).replace('.',',');}
-/* Niveles: escala 1–7 con una referencia de juego y la categoría aproximada */
+/* Niveles por categorías (internamente se guarda un número: Iniciación 2, 5º 3, 4º 4, 3º 5, 2º 6, OPEN 7) */
 var LEVELS=[
-  {from:1,to:1.5,name:'Iniciación',cat:'',d:'Estoy empezando: me cuesta pasar la bola y las paredes todavía me lían.'},
-  {from:2,to:2.5,name:'Iniciación avanzada',cat:'',d:'Aguanto peloteos tranquilos, pero la volea y las salidas de pared aún me fallan.'},
-  {from:3,to:3.5,name:'Intermedio',cat:'5ª',d:'Peloteo con soltura, uso las paredes y subo a la red. Remato, pero la bola se queda en la pista.'},
-  {from:4,to:4.5,name:'Intermedio alto',cat:'4ª',d:'Bandeja y salidas de pared con control, juego con táctica. Remato y alguna la saco por 3.'},
-  {from:5,to:5.5,name:'Avanzado',cat:'3ª',d:'Remato y la saco por 3 o la traigo por 4. Víbora, globos y bajadas de pared con intención.'},
-  {from:6,to:6.5,name:'Competición',cat:'2ª',d:'Compito en torneos y ligas con buenos resultados. Saco y traigo remates con facilidad.'},
-  {from:7,to:7,name:'Élite',cat:'1ª',d:'Nivel federado alto o profesional.'}];
-function lvlInfo(x){x=Number(x);for(var i=0;i<LEVELS.length;i++)if(x<=LEVELS[i].to+1e-9)return LEVELS[i];return LEVELS[LEVELS.length-1];}
-function lvlCat(L){return L.cat?'≈ '+L.cat+' categoría':'Sin categoría';}
-function lvlHint(x){var L=lvlInfo(x);return '<b>'+esc(L.name)+'</b> · '+lvlCat(L)+'<br>'+esc(L.d);}
-function lvlRange(a,b){var A=lvlInfo(a),B=lvlInfo(b);return A===B?'Para jugadores de nivel <b>'+esc(A.name.toLowerCase())+'</b>'+(A.cat?' (≈ '+A.cat+')':'')+'.':'De <b>'+esc(A.name.toLowerCase())+'</b> a <b>'+esc(B.name.toLowerCase())+'</b>.';}
+  {from:1,to:2.5,v:2,name:'Iniciación',d:'Estoy empezando o aguanto peloteos tranquilos, pero la volea y las paredes aún me cuestan.'},
+  {from:3,to:3.5,v:3,name:'5º',d:'Peloteo con soltura, uso las paredes y subo a la red. Remato, pero la bola se queda en la pista.'},
+  {from:4,to:4.5,v:4,name:'4º',d:'Bandeja y salidas de pared con control, juego con táctica. Remato y alguna la saco por 3.'},
+  {from:5,to:5.5,v:5,name:'3º',d:'Remato y la saco por 3 o la traigo por 4. Víbora, globos y bajadas de pared con intención.'},
+  {from:6,to:6.5,v:6,name:'2º',d:'Compito en torneos y ligas con buenos resultados. Saco y traigo remates con facilidad.'},
+  {from:7,to:7,v:7,name:'OPEN',d:'Nivel federado alto: juego torneos open o de primera.'}];
+function lvlInfo(x){x=Number(x);if(!(x>0))x=2;for(var i=0;i<LEVELS.length;i++)if(x<LEVELS[i].to+0.25)return LEVELS[i];return LEVELS[LEVELS.length-1];}
+function lvl(x){return x==null?'':lvlInfo(x).name;}
+function lvlSnap(x){return lvlInfo(x).v;}
+function lvlR(a,b){var A=lvlInfo(a),B=lvlInfo(b);return A===B?A.name:A.name+'–'+B.name;}
+function lvlHint(x){var L=lvlInfo(x);return '<b>'+esc(L.name)+'</b><br>'+esc(L.d);}
+function lvlRange(a,b){var A=lvlInfo(a),B=lvlInfo(b);return A===B?'Para jugadores de <b>'+esc(A.name)+'</b>.':'De <b>'+esc(A.name)+'</b> a <b>'+esc(B.name)+'</b>.';}
 /* Test de nivel: cada respuesta apunta a un nivel; la media ponderada da el resultado */
 var QUIZ=[
   {q:'¿Cuánto tiempo llevas jugando al pádel?',w:1,o:[['Menos de 6 meses',1.5],['Entre 6 meses y 2 años',2.75],['Entre 2 y 5 años',4],['Más de 5 años',5]]},
@@ -676,8 +680,8 @@ function quizLevel(a){var sum=0,w=0;QUIZ.forEach(function(Q,i){if(a[i]!=null){su
   var x=w?sum/w:3;
   if(a[0]===0)x=Math.min(x,2.5);else if(a[0]===1)x=Math.min(x,4);   // con poca experiencia no se pasa de cierto nivel
   if(a[6]===3)x=Math.max(x,5);                                          // federados con resultados: al menos avanzado
-  return Math.min(7,Math.max(1,Math.round(x*2)/2));}
-function lvlOpts(sel,long){var o='';for(var x=10;x<=70;x+=5){var v=(x/10).toFixed(1);o+='<option value="'+v+'"'+(Number(sel).toFixed(1)===v?' selected':'')+'>'+v.replace('.',',')+(long?' · '+lvlInfo(v).name:'')+'</option>';}return o;}
+  return lvlSnap(Math.min(7,Math.max(1,x)));}
+function lvlOpts(sel){var cur=lvlSnap(sel);return LEVELS.map(function(L){return '<option value="'+L.v.toFixed(1)+'"'+(L.v===cur?' selected':'')+'>'+L.name+'</option>';}).join('');}
 function pname(p){return p.profiles?p.profiles.name:(p.guest_name||'Jugador');}
 
 /* ===== Celebración: lluvia de pelotas de pádel cuando la reserva queda pagada ===== */
@@ -966,7 +970,7 @@ function matchCard(b){var ct=court(b.court_id),n=b.booking_players.length,me=b.b
   return '<button class="card mc'+(me?' mine':'')+'" data-act="match" data-v="'+b.id+'">'+
     '<span class="mc-when"><small>'+esc(dfmt(b.day,{weekday:'short'}).replace('.',''))+' '+dfmt(b.day,{day:'numeric'})+'</small><b>'+hm(b.start_min)+'</b><em>'+esc(inTime(b))+'</em></span>'+
     '<span class="mc-body"><span class="row between"><b>'+esc(ct.name)+'</b>'+st+'</span>'+
-    '<span class="muted small">'+(b.lvl_min!=null?'Nivel '+lvl(b.lvl_min)+'–'+lvl(b.lvl_max):esc(ct.description||''))+(b.pay_at_club?' · se paga en el club':'')+(me?' · <span style="color:var(--ok);font-weight:700">'+(b.owner_id===S.user.id?'Organizas tú':'Estás apuntado')+'</span>':'')+'</span>'+
+    '<span class="muted small">'+(b.lvl_min!=null?'Nivel '+lvlR(b.lvl_min,b.lvl_max):esc(ct.description||''))+(b.pay_at_club?' · se paga en el club':'')+(me?' · <span style="color:var(--ok);font-weight:700">'+(b.owner_id===S.user.id?'Organizas tú':'Estás apuntado')+'</span>':'')+'</span>'+
     '<span class="row between" style="margin-top:8px">'+seats(b,ct.size)+(cd||'')+'</span>'+
     friendsLine(b)+'</span></button>';}
 function friendsIn(b){return b.booking_players.filter(function(p){return p.user_id&&S.following&&S.following[p.user_id];});}
@@ -1013,13 +1017,13 @@ var BADGES=[{n:1,t:'Debut',d:'Tu primer partido con Revo',k:'total',i:0},{n:10,t
   {n:1,t:'Pasa bolas',d:'Tu primera victoria',k:'wins',i:4},{n:10,t:'El Aceituna',d:'10 victorias',k:'wins',i:5},{n:25,t:'Leyenda',d:'25 victorias',k:'wins',i:3}];
 function badgeIcon(i){var p=['M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z','M12 2a7 7 0 0 1 7 7c0 5-7 13-7 13S5 14 5 9a7 7 0 0 1 7-7zm0 4.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z','M5 4h14v4a7 7 0 0 1-14 0zM9 15h6l1 5H8z','M12 2l3 6 6 1-4.5 4.5L18 20l-6-3-6 3 1.5-6.5L3 9l6-1z','M13 2L4 14h7l-1 8 9-12h-7z','M12 3c4 0 7 2.5 7 6.5 0 3.2-2.1 5.6-5 6.3V20h-4v-4.2c-2.9-.7-5-3.1-5-6.3C5 5.5 8 3 12 3z'];
   return '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="'+p[i]+'" fill="currentColor"/></svg>';}
-function vPerfil(){var me=S.me,opts=lvlOpts(me.level,true),L=lvlInfo(me.level),st=S.stats,tot=st?st.total:null;
+function vPerfil(){var me=S.me,opts=lvlOpts(me.level),L=lvlInfo(me.level),st=S.stats,tot=st?st.total:null;
   var stat=function(v,l,act,val){var inner='<b>'+(v==null?'–':v)+'</b><span>'+l+'</span>';return act?'<button type="button" class="pc-stat" data-act="'+act+'" data-v="'+val+'">'+inner+'</button>':'<div class="pc-stat">'+inner+'</div>';};
   var badges=BADGES.map(function(b){var v=st?st[b.k]:null,on=v!=null&&v>=b.n,u=b.k==='wins'?(b.n===1?'victoria':'victorias'):(b.n===1?'partido':'partidos');
     return '<div class="badge'+(on?' on':'')+'" title="'+esc(b.d)+'"><span class="bi">'+badgeIcon(b.i)+'</span><b>'+esc(b.t)+'</b><small>'+(on?'Conseguida':(v==null?b.n+' '+u:'Te '+(b.n-v===1?'falta 1':'faltan '+(b.n-v))))+'</small></div>';}).join('');
   return '<h2 style="margin-top:4px">Tu perfil</h2>'+
   '<div class="pcard">'+
-    '<div class="pc-top"><div class="pc-lvl"><b>'+lvl(me.level)+'</b><span>Nivel</span></div>'+(S.myRank?'<button type="button" class="pc-club rank" data-act="goRank">'+S.myRank+'º del club este mes</button>':'<div class="pc-club">'+esc(S.club&&S.club.name||'Revo')+'</div>')+'</div>'+
+    '<div class="pc-top"><div class="pc-lvl'+(lvl(me.level).length>4?' long':'')+'"><b>'+lvl(me.level)+'</b><span>Nivel</span></div>'+(S.myRank?'<button type="button" class="pc-club rank" data-act="goRank">'+S.myRank+'º del club este mes</button>':'<div class="pc-club">'+esc(S.club&&S.club.name||'Revo')+'</div>')+'</div>'+
     '<div class="pc-photo">'+avatar(me.name,me.avatar_url,108,'big')+(S.avBusy?'<span class="avload"><span class="spin"></span></span>':'')+'</div>'+
     '<b class="pc-name">'+esc(me.name)+'</b><span class="pc-sub">'+esc(L.name)+'</span>'+
     '<div class="pc-stats">'+stat(tot,'Partidos')+stat(st?st.wins:null,'Victorias')+stat(S.fc?S.fc.followers:null,S.fc&&S.fc.followers===1?'Seguidor':'Seguidores','follows','followers')+stat(S.fc?S.fc.following:null,'Siguiendo','follows','following')+'</div>'+
@@ -1199,10 +1203,10 @@ function renderSheet(){var el=document.getElementById('sheet'),s=S.sheet;if(!s){
     '<div class="qbar"><i style="width:'+Math.round(s.i/n*100)+'%"></i></div><h2 class="qq">'+esc(Q.q)+'</h2><div class="list">'+
     Q.o.map(function(o,k){return '<button type="button" class="card qopt'+(s.a[s.i]===k?' on':'')+'" data-act="quizAns" data-v="'+k+'">'+esc(o[0])+'</button>';}).join('')+'</div></div>';}
   else if(s.type==='quizRes'){var L2=lvlInfo(s.lv);
-    h='<div class="quiz center"><span class="muted small">'+(s.manual?'Elige tu nivel con − y +':'Tu nivel aproximado')+'</span><div class="qres">'+lvl(s.lv)+'</div><h2>'+esc(L2.name)+'</h2><p class="muted small" style="margin:4px 0 0">'+lvlCat(L2)+'</p>'+
+    h='<div class="quiz center"><span class="muted small">'+(s.manual?'Elige tu nivel con − y +':'Tu nivel aproximado')+'</span><div class="qres'+(L2.name.length>4?' long':'')+'">'+esc(L2.name)+'</div>'+
     '<p style="margin:12px 0 16px">'+esc(L2.d)+'</p>'+
-    '<div class="row qadj"><button class="btn btn-line" data-act="quizAdj" data-v="-0.5"'+(s.lv<=1?' disabled':'')+' aria-label="Bajar medio punto">− 0,5</button><span class="muted small">'+(s.manual?'De 1 a 7':'¿No te ves? Ajústalo')+'</span><button class="btn btn-line" data-act="quizAdj" data-v="0.5"'+(s.lv>=7?' disabled':'')+' aria-label="Subir medio punto">+ 0,5</button></div>'+
-    '<button class="btn btn-block" style="margin-top:14px" data-act="quizSave"'+(S.busy?' disabled':'')+'>'+(S.busy?'Guardando…':'Guardar nivel '+lvl(s.lv))+'</button>'+
+    '<div class="row qadj"><button class="btn btn-line" data-act="quizAdj" data-v="-1"'+(lvlSnap(s.lv)<=2?' disabled':'')+' aria-label="Bajar una categoría">− Bajar</button><span class="muted small">'+(s.manual?'Elige tu categoría':'¿No te ves? Ajústala')+'</span><button class="btn btn-line" data-act="quizAdj" data-v="1"'+(lvlSnap(s.lv)>=7?' disabled':'')+' aria-label="Subir una categoría">+ Subir</button></div>'+
+    '<button class="btn btn-block" style="margin-top:14px" data-act="quizSave"'+(S.busy?' disabled':'')+'>'+(S.busy?'Guardando…':'Guardar: '+lvl(s.lv))+'</button>'+
     '<button class="btn btn-line btn-block" style="margin-top:8px" data-act="quizGo">'+(s.manual?'Mejor hago el test':'Repetir el test')+'</button>'+
     '<p class="muted small" style="margin-top:12px">'+(s.manual?'Lo puedes cambiar cuando quieras desde tu perfil.':'Es una estimación: si juegas con gente que te gana o pierde siempre, cámbialo en Perfil.')+'</p></div>';}
   else if(s.type==='player'){var pr=s.p;
@@ -1238,9 +1242,9 @@ function renderSheet(){var el=document.getElementById('sheet'),s=S.sheet;if(!s){
     (cc.modo==='propia'?'<button class="btn btn-danger btn-block" style="margin-top:8px" data-act="quitarClave"'+(S.busy?' disabled':'')+'>Quitar la clave del club</button>':'')+
     '<button class="btn btn-line btn-block" style="margin-top:8px" data-act="close">Cerrar</button>';}
   else if(s.type==='levels'){var mine=lvlInfo(S.me.level);
-    h='<h2>Guía de niveles</h2><p class="muted small" style="margin:6px 0 12px">Elige el que más se parezca a cómo juegas. Las categorías son orientativas: cada club y cada liga las ajusta a su manera.</p><div class="list">'+
-    LEVELS.map(function(L){var on=L===mine;return '<button type="button" class="card lvrow'+(on?' on':'')+'" data-act="pickLevel" data-v="'+L.from.toFixed(1)+'">'+
-      '<span class="lvnum">'+lvl(L.from)+(L.to>L.from?'–'+lvl(L.to):'')+'</span><span><b>'+esc(L.name)+'</b> <span class="muted small">· '+lvlCat(L)+'</span><br><span class="small">'+esc(L.d)+'</span></span></button>';}).join('')+
+    h='<h2>Guía de niveles</h2><p class="muted small" style="margin:6px 0 12px">Elige la categoría que más se parezca a cómo juegas. Son orientativas: cada club y cada liga las ajusta a su manera.</p><div class="list">'+
+    LEVELS.map(function(L){var on=L===mine;return '<button type="button" class="card lvrow'+(on?' on':'')+'" data-act="pickLevel" data-v="'+L.v.toFixed(1)+'">'+
+      '<span class="lvnum">'+esc(L.name)+'</span><span class="small">'+esc(L.d)+'</span></button>';}).join('')+
     '</div><button class="btn btn-line btn-block" style="margin-top:12px" data-act="'+(s.back==='book'?'levelsBack':'close')+'">'+(s.back==='book'?'Volver a la reserva':'Cerrar')+'</button>';}
   else if(s.type==='clubs'){var cc=S.club,sl=slotList();
     h='<div class="row between"><h2>Clubes</h2><button class="btn btn-line btn-sm" data-act="close">Cerrar</button></div>'+
@@ -1290,7 +1294,7 @@ function renderSheet(){var el=document.getElementById('sheet'),s=S.sheet;if(!s){
 function vMatch(){var b=S.match;if(!b)return '<div class="center"><span class="spin"></span></div>';
   var ct=court(b.court_id),ps=b.booking_players,me=ps.some(function(p){return p.user_id===S.user.id;}),owner=b.owner_id===S.user.id,past=isPast(b.day,b.start_min),full=ps.length>=ct.size;
   var h='<div class="row between"><h2>'+(b.is_open?'Partido abierto':'Tu reserva')+'</h2><button class="btn btn-line btn-sm" data-act="close">Cerrar</button></div>'+
-    '<p class="muted" style="margin:6px 0 10px;text-transform:capitalize">'+esc(ct.name)+' · '+esc(dayLong(b.day))+' · '+hm(b.start_min)+'–'+hm(b.start_min+S.club.slot_min)+(b.lvl_min!=null?' · nivel '+lvl(b.lvl_min)+'–'+lvl(b.lvl_max):'')+'</p>';
+    '<p class="muted" style="margin:6px 0 10px;text-transform:capitalize">'+esc(ct.name)+' · '+esc(dayLong(b.day))+' · '+hm(b.start_min)+'–'+hm(b.start_min+S.club.slot_min)+(b.lvl_min!=null?' · nivel '+lvlR(b.lvl_min,b.lvl_max):'')+'</p>';
   var pend=b.kind==='app'&&b.payment_state==='pending',mine=myRow(b),pc=paidCount(b);
   if(b.kind==='app')h+=pend?'<div class="card paystate pend"><b>Pendiente de pago · '+pc+' de '+ct.size+' pagados</b><span class="muted small">'+limitText(b)+'</span>'+cdHtml(b,true)+'</div>'
     :b.pay_at_club?(b.no_show?'<div class="card paystate pend"><b>No se presentaron</b><span class="muted small">El club lo ha marcado. Quien reservó ya no puede reservar sin pagar por adelantado.</span></div>'
@@ -1429,17 +1433,17 @@ var A={
   quizBack:function(){if(S.sheet.i>0){S.sheet.i--;renderSheet();}},
   quizAns:function(el){var s=S.sheet,k=+el.dataset.v;s.a[s.i]=k;buzz();el.classList.add('on');
     setTimeout(function(){if(S.sheet!==s)return;if(s.i<QUIZ.length-1){s.i++;renderSheet();}else{S.sheet={type:'quizRes',lv:quizLevel(s.a),a:s.a,must:s.must};renderSheet();}},220);},
-  quizAdj:function(el){var s=S.sheet;s.lv=Math.min(7,Math.max(1,s.lv+Number(el.dataset.v)));renderSheet();},
+  quizAdj:function(el){var s=S.sheet;s.lv=Math.min(7,Math.max(2,lvlSnap(s.lv)+Number(el.dataset.v)));renderSheet();},
   quizSave:async function(){var s=S.sheet,lv=s.lv;S.busy=true;renderSheet();
     var r=await sb.from('profiles').update({level:lv}).eq('id',S.user.id).select().single();S.busy=false;
     if(r.error){renderSheet();toast(errMsg(r.error),true);return;}
-    S.me=r.data;markLevelSet();S.sheet=null;renderSheet();render();toast('Nivel '+lvl(lv)+' guardado: '+lvlInfo(lv).name.toLowerCase());celebrate();},
-  quizManual:function(){if(S.sheet&&S.sheet.must){var cur=Number(S.me&&S.me.level);S.sheet={type:'quizRes',lv:cur>=1?Math.round(cur*2)/2:3,manual:true,must:true};renderSheet();return;}markLevelSet();S.sheet=null;renderSheet();S.enter=true;S.tab='perfil';render();refresh();setTimeout(function(){var e=document.getElementById('p-level');if(e)e.focus();},400);},
+    S.me=r.data;markLevelSet();S.sheet=null;renderSheet();render();toast('Nivel guardado: '+lvl(lv));celebrate();},
+  quizManual:function(){if(S.sheet&&S.sheet.must){var cur=Number(S.me&&S.me.level);S.sheet={type:'quizRes',lv:cur>=1?lvlSnap(cur):3,manual:true,must:true};renderSheet();return;}markLevelSet();S.sheet=null;renderSheet();S.enter=true;S.tab='perfil';render();refresh();setTimeout(function(){var e=document.getElementById('p-level');if(e)e.focus();},400);},
   quizLater:function(){markLevelSet();S.sheet=null;renderSheet();},
   pickLevel:function(el){var v=el.dataset.v,prev=S.sheet.prev;
     if(prev&&prev.type==='book'){S.sheet=prev;renderSheet();return;}
     var sel=document.getElementById('p-level');S.sheet=null;renderSheet();
-    if(sel){sel.value=v;var hn=document.getElementById('p-hint');if(hn)hn.innerHTML=lvlHint(v);toast('Nivel '+lvl(v)+' elegido. Pulsa Guardar para quedártelo');}},
+    if(sel){sel.value=v;var hn=document.getElementById('p-hint');if(hn)hn.innerHTML=lvlHint(v);toast(lvl(v)+' elegido. Pulsa Guardar para quedártelo');}},
   bg:function(el,ev){if(ev.target===el&&!(S.sheet&&S.sheet.must)){S.sheet=null;stopPoll();renderSheet();}},
   join:async function(el){var id=el.dataset.v,mode=el.dataset.mode;
     var r=await rpc('join_booking',{p_booking:id},mode==='split'?null:'¡Te has apuntado!');
@@ -1499,7 +1503,7 @@ var A={
   admin:function(el){S.sheet={type:'admin',kind:el.dataset.k,court:el.dataset.court,start:+el.dataset.v};renderSheet();var i=document.getElementById('a-label');if(i)i.focus();},
   share:function(el){var b=S.match,ct=court(b.court_id),faltan=ct.size-b.booking_players.length;
     var link=location.origin+location.pathname+'#p='+el.dataset.v;
-    var msg='¿Te apuntas? Partido en el '+(S.club&&S.club.name||'club')+', '+dayLong(b.day).toLowerCase()+' a las '+hm(b.start_min)+' en la '+ct.name+(b.lvl_min!=null?' (nivel '+lvl(b.lvl_min)+'–'+lvl(b.lvl_max)+')':'')+'. Falta'+(faltan>1?'n ':' ')+faltan+'. Apúntate aquí: '+link;
+    var msg='¿Te apuntas? Partido en el '+(S.club&&S.club.name||'club')+', '+dayLong(b.day).toLowerCase()+' a las '+hm(b.start_min)+' en la '+ct.name+(b.lvl_min!=null?' (nivel '+lvlR(b.lvl_min,b.lvl_max)+')':'')+'. Falta'+(faltan>1?'n ':' ')+faltan+'. Apúntate aquí: '+link;
     window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');},
   cobros:function(){S.busy=false;S.sheet={type:'stripeKey'};renderSheet();},
   quitarClave:async function(){if(!S.sheet||!S.sheet.sure){S.sheet={type:'stripeKey',sure:true};toast('Pulsa otra vez para confirmar: se dejará de poder pagar online',true);return;}
