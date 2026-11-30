@@ -8,7 +8,7 @@ import { createClient } from "npm:@supabase/supabase-js@2.45.4";
 
 const ALERT_TO = Deno.env.get("ALERT_EMAIL") ?? "revopadel.app@gmail.com";
 const TABLAS = ["clubs", "courts", "profiles", "bookings", "booking_players", "payments", "club_fixed", "club_admins",
-  "club_blocks", "follows", "match_messages", "match_results", "slot_watches", "club_leads", "waitlist"];
+  "club_blocks", "follows", "match_messages", "match_results", "slot_watches", "club_leads", "waitlist", "dpa_acceptances"];
 const json = (b: unknown, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { "Content-Type": "application/json" } });
 
 async function correo(subject: string, lines: string[], adjunto?: { filename: string; content: string }) {

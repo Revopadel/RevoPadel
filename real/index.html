@@ -266,6 +266,8 @@ h3{font-size:18px}
 .field label{font-size:13px;color:var(--muted);font-weight:600}
 .input{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:12px;width:100%}
 .input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.dpadoc{padding:0;overflow:hidden}.dpadoc iframe{display:block;width:100%;height:46vh;border:0;background:#050506}
+.dpa{max-width:720px;margin:0 auto}
 .seg{display:flex;background:var(--surface2);border-radius:12px;padding:4px;gap:4px}
 .seg button{flex:1;border:0;background:transparent;padding:10px;border-radius:9px;font-weight:700;color:var(--muted)}
 .seg button.on{background:var(--surface);color:var(--ink)}
@@ -629,6 +631,7 @@ button.cv-spot{cursor:pointer}
 .lvrow{align-items:center}
 
 
+
 /* ===== MODO CLARO (generado) ===== */
 html[data-theme="light"]{--bg:#F2F3F5;--surface:#FFFFFF;--surface2:#ECEEF1;--ink:#121417;--muted:#5B626D;--line:#D9DDE3;--accent:#2F5BD3;--hero:#FFFFFF;--bad:#DC2626;--ok:#15803D;--warn:#B45309;color-scheme:light}
 html[data-theme="light"] .tag{background:#DEE7F7}
@@ -663,6 +666,7 @@ html[data-theme="light"] .cdtag{background:#DEE7F7}
 html[data-theme="light"] .cdbox{background:rgba(242,243,245,0.055)}
 html[data-theme="light"] .btn-blue{color:#E8EEF7}
 html[data-theme="light"] .btn-danger{background:#F7DFE0;border:1px solid #F7D5D8}
+html[data-theme="light"] .dpadoc iframe{background:#F6F6F7}
 html[data-theme="light"] .slot.free{color:#557000}
 html[data-theme="light"] .tabs{background:#EFF2F7}
 html[data-theme="light"] .tabs button.on{color:#557000}
@@ -879,6 +883,8 @@ function errMsg(e){var m=(e&&(e.message||e.error_description))||'Algo ha fallado
 
 /* ===== Carga de datos ===== */
 async function q(p){var r=await p;if(r.error)throw r.error;return r.data;}
+var DPA_V='2026-12-01';
+async function loadDpa(){S.dpa=null;if(!S.admin)return;try{var d=await q(sb.from('dpa_acceptances').select('signer_name,signer_role,accepted_at').eq('club_id',CLUB).eq('version',DPA_V).order('accepted_at',{ascending:false}).limit(1));S.dpa=d[0]||null;}catch(e){S.dpa={error:1};}}
 async function loadBase(){
   var res=await Promise.all([
     q(sb.from('clubs').select('*').eq('id',CLUB).single()),
@@ -887,6 +893,7 @@ async function loadBase(){
     q(sb.from('club_admins').select('club_id').eq('user_id',S.user.id))
   ]);
   S.club=res[0];S.courts=res[1];S.me=res[2];S.admin=res[3].some(function(a){return a.club_id===CLUB;});
+  await loadDpa();
   try{var fl=await q(sb.from('follows').select('followee_id').eq('follower_id',S.user.id));S.following={};fl.forEach(function(f){S.following[f.followee_id]=1;});}catch(e){S.following={};}
   try{S.blocked=(await q(sb.from('club_blocks').select('club_id').eq('club_id',CLUB).eq('user_id',S.user.id))).length>0;}catch(e){S.blocked=false;}
   var n=nowM().day;if(!S.day)S.day=n;if(!S.panelDay)S.panelDay=n;
@@ -1174,7 +1181,7 @@ function vPerfil(){var me=S.me,opts=lvlOpts(me.level),L=lvlInfo(me.level),st=S.s
   (function(){var t=window.revoTema?window.revoTema():'oscuro';var b=function(v,l){return '<button type="button" data-act="tema" data-v="'+v+'" class="'+(t===v?'on':'')+'" aria-pressed="'+(t===v)+'">'+l+'</button>';};
     return '<div class="card"><b>Apariencia</b><div class="seg" style="margin-top:10px" role="group" aria-label="Apariencia">'+b('oscuro','Oscuro')+b('claro','Claro')+b('auto','Como el móvil')+'</div></div>';})()+
   pushCard(false)+
-  '<div class="card"><div class="muted small">Has entrado como</div><b>'+esc(S.user.email)+'</b>'+(S.admin?'<div style="margin-top:6px"><span class="tag lime">Administrador del Olimpo</span></div>':'')+'</div>'+
+  '<div class="card"><div class="muted small">Has entrado como</div><b>'+esc(S.user.email)+'</b>'+(S.admin?'<div style="margin-top:6px"><span class="tag lime">Administrador de '+esc(S.club&&S.club.name||'tu club')+'</span></div>':'')+'</div>'+
   contactCard()+
   (S.admin?'':'<details class="card editp"><summary><b>¿Gestionas un club?</b><span class="muted small">Activa el panel de tu club con su código</span></summary><form class="col" data-form="claim" style="margin-top:12px"><div class="field"><label for="c-code">Código del club</label><input class="input" id="c-code" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Ej.: OLIMPO-XXXXXX" required minlength="4" maxlength="40"></div><button class="btn btn-line" type="submit"'+(S.busy?' disabled':'')+'>Activar panel del club</button></form></details>')+
   '<button class="btn btn-line btn-block" data-act="logout">Cerrar sesión</button>'+legalLinks()+
@@ -1242,14 +1249,27 @@ function clubBoard(by){var h='<div class="board"><table><thead><tr><th class="bh
   slotList().forEach(function(m){h+='<tr><th class="bh">'+hm(m)+'<small>'+hm(m+S.club.slot_min)+'</small></th>';
     S.courts.forEach(function(ct){h+=boardCell(by[ct.id+'|'+m],ct,m,isPast(S.panelDay,m));});h+='</tr>';});
   return h+'</tbody></table></div><div class="legend"><span class="lg app"></span>App <span class="lg pend"></span>Falta pagar <span class="lg tel"></span>Teléfono <span class="lg blk"></span>Bloqueada <span class="lg free"></span>Libre</div>';}
-function vClubWide(by,total,cap){
+function vClubWide(by,total,cap){return vClubWide0(by,total,cap)+dpaLine();}
+function vClubWide0(by,total,cap){
   var h='<div class="clubhead"><div><h2 style="margin:4px 0 0">Panel del club</h2><p class="muted small" style="margin:4px 0 0">Haz clic en una hora libre para apuntar una reserva por teléfono o bloquear la pista.</p></div>'+
     '<div class="row" style="gap:8px"><button class="btn btn-line btn-sm" data-act="ajustes">Precios, horario y contacto</button><button class="btn btn-line btn-sm" data-act="fijos">Reservas fijas</button>'+(S.blocks&&S.blocks.length?'<button class="btn btn-line btn-sm" data-act="blocks">Bloqueados ('+S.blocks.length+')</button>':'')+'</div></div>'+
     dayChips(S.panelDay,'panelDay');
   h+='<div class="clubwide"><div class="clubmain"><p style="margin:2px 0 8px;font-weight:700;text-transform:capitalize">'+esc(dayLong(S.panelDay))+'</p>'+clubBoard(by)+'</div>';
   h+='<aside class="clubside"><div class="card kpi"><b>'+total+'<small> / '+cap+'</small></b><span class="muted small">horas ocupadas · '+(cap?Math.round(total*100/cap):0)+' %</span><div class="bar"><i style="width:'+(cap?Math.round(total*100/cap):0)+'%"></i></div></div>'+cajaCard()+cobrosCard()+'</aside></div>';
   return h;}
-function vClub(){if(isWide()){var by0={};S.panel.forEach(function(b){by0[b.court_id+'|'+b.start_min]=b;});return vClubWide(by0,S.panel.length,S.courts.length*slotList().length);}
+function vDpa(){
+  return '<div class="dpa"><h2 style="margin-top:4px">Antes de empezar</h2>'+
+   '<p class="muted" style="margin:4px 0 12px">Los jugadores son clientes de '+esc(S.club&&S.club.name||'tu club')+', y Revo guarda sus datos por encargo del club. La ley pide que el club lo acepte por escrito una vez. Puedes hacerlo aquí mismo.</p>'+
+   '<div class="card dpadoc"><iframe src="../legal/encargo.html" title="Encargo de tratamiento de datos" loading="lazy"></iframe></div>'+
+   '<p class="small" style="margin:6px 0 14px"><a href="../legal/encargo.html" target="_blank" rel="noopener">Abrir el documento en pantalla completa</a></p>'+
+   '<form class="col card" data-form="dpa"><p style="margin:0"><b>Acepta en nombre del club</b><br><span class="muted small">Debe hacerlo quien pueda decidir por el club: el dueño o quien lo gestione.</span></p>'+
+   '<div class="field"><label for="d-name">Nombre y apellidos</label><input class="input" id="d-name" name="name" autocomplete="name" required minlength="5" maxlength="120"></div>'+
+   '<div class="field"><label for="d-dni">DNI o NIE</label><input class="input" id="d-dni" name="dni" autocomplete="off" autocapitalize="characters" spellcheck="false" required minlength="9" maxlength="12"></div>'+
+   '<div class="field"><label for="d-role">Cargo en el club</label><input class="input" id="d-role" name="role" placeholder="Ej.: Propietario, gerente" required minlength="3" maxlength="80"></div>'+
+   '<label class="terms"><input type="checkbox" name="ok" required><span>He leído el encargo de tratamiento de datos (versión '+DPA_V+') y lo acepto en nombre del club.</span></label>'+
+   '<button class="btn btn-primary btn-block" type="submit"'+(S.busy?' disabled':'')+'>Aceptar y abrir el panel</button></form></div>';}
+function dpaLine(){return S.dpa&&S.dpa.accepted_at?'<p class="muted small center" style="margin:14px 0 4px">Encargo de tratamiento de datos aceptado el '+new Date(S.dpa.accepted_at).toLocaleDateString('es-ES')+' por '+esc(S.dpa.signer_name)+' · <a href="../legal/encargo.html" target="_blank" rel="noopener">ver</a></p>':'';}
+function vClub(){if(S.admin&&!S.dpa)return vDpa();if(isWide()){var by0={};S.panel.forEach(function(b){by0[b.court_id+'|'+b.start_min]=b;});return vClubWide(by0,S.panel.length,S.courts.length*slotList().length);}
   var h='<h2 style="margin-top:4px">Panel del club</h2><p class="muted small" style="margin:4px 0 8px">Todas las reservas del día. Apunta las que te llegan por teléfono o bloquea pistas.</p>'+cobrosCard()+
     '<div class="row" style="gap:8px;margin:0 0 10px"><button class="btn btn-line btn-sm" style="flex:1" data-act="ajustes">Precios, horario y contacto</button><button class="btn btn-line btn-sm" style="flex:1" data-act="fijos">Reservas fijas</button>'+(S.blocks&&S.blocks.length?'<button class="btn btn-line btn-sm" data-act="blocks">Bloqueados ('+S.blocks.length+')</button>':'')+'</div>'+
     dayChips(S.panelDay,'panelDay');
@@ -1267,7 +1287,7 @@ function vClub(){if(isWide()){var by0={};S.panel.forEach(function(b){by0[b.court
       else if(past)h+='<div class="pl empty"><span>'+t+'Libre</span></div>';
       else h+='<div class="pl empty"><span>'+t+'Libre</span><span class="row"><button class="btn btn-line btn-sm" data-act="admin" data-k="manual" data-court="'+ct.id+'" data-v="'+m+'">Teléfono</button><button class="btn btn-line btn-sm" data-act="admin" data-k="blocked" data-court="'+ct.id+'" data-v="'+m+'">Bloquear</button></span></div>';});
     h+='</div></div>';});
-  return h;}
+  return h+dpaLine();}
 
 var WD=['','lunes','martes','miércoles','jueves','viernes','sábado','domingo'];
 function wdOf(day){var w=new Date(day+'T12:00:00Z').getUTCDay();return w===0?7:w;}
@@ -1684,6 +1704,12 @@ var FORMS={
     var r=await sb.from('match_messages').insert({booking_id:S.match.id,user_id:S.user.id,body:body});
     if(r.error){toast(errMsg(r.error),true);inp.value=body;return;}
     await loadMatch(S.match.id);keepChat();},
+  dpa:async function(f){var d=new FormData(f);if(!d.get('ok'))return;
+    S.busy=true;render();
+    try{var r=await sb.rpc('accept_dpa',{p_club:CLUB,p_version:DPA_V,p_name:String(d.get('name')||''),p_dni:String(d.get('dni')||''),p_role:String(d.get('role')||'')});if(r.error)throw r.error;
+      await loadDpa();toast('Aceptado. ¡Ya puedes usar el panel!');}
+    catch(e){toast(errMsg(e),true);}
+    S.busy=false;render();},
   claim:async function(f){var code=String(new FormData(f).get('code')||'').trim();if(!code)return;
     S.busy=true;render();
     try{var r=await sb.rpc('claim_club_admin',{p_code:code});if(r.error)throw r.error;
