@@ -1025,7 +1025,7 @@ function vPerfil(){var me=S.me,opts=lvlOpts(me.level),L=lvlInfo(me.level),st=S.s
   '<div class="pcard">'+
     '<div class="pc-top"><div class="pc-lvl'+(lvl(me.level).length>4?' long':'')+'"><b>'+lvl(me.level)+'</b><span>Nivel</span></div>'+(S.myRank?'<button type="button" class="pc-club rank" data-act="goRank">'+S.myRank+'º del club este mes</button>':'<div class="pc-club">'+esc(S.club&&S.club.name||'Revo')+'</div>')+'</div>'+
     '<div class="pc-photo">'+avatar(me.name,me.avatar_url,108,'big')+(S.avBusy?'<span class="avload"><span class="spin"></span></span>':'')+'</div>'+
-    '<b class="pc-name">'+esc(me.name)+'</b><span class="pc-sub">'+esc(L.name)+'</span>'+
+    '<b class="pc-name">'+esc(me.name)+'</b><span class="pc-sub">'+esc(S.club&&S.club.name||'')+'</span>'+
     '<div class="pc-stats">'+stat(tot,'Partidos')+stat(st?st.wins:null,'Victorias')+stat(S.fc?S.fc.followers:null,S.fc&&S.fc.followers===1?'Seguidor':'Seguidores','follows','followers')+stat(S.fc?S.fc.following:null,'Siguiendo','follows','following')+'</div>'+
     '<div class="pc-actions"><button type="button" class="btn btn-sm" data-act="pickPhoto"'+(S.avBusy?' disabled':'')+'>'+(me.avatar_url?'Cambiar foto':'Poner foto')+'</button>'+
     (me.avatar_url?'<button type="button" class="btn btn-line btn-sm" data-act="delPhoto"'+(S.avBusy?' disabled':'')+'>Quitar</button>':'')+'</div>'+
@@ -1203,7 +1203,7 @@ function renderSheet(){var el=document.getElementById('sheet'),s=S.sheet;if(!s){
     '<div class="qbar"><i style="width:'+Math.round(s.i/n*100)+'%"></i></div><h2 class="qq">'+esc(Q.q)+'</h2><div class="list">'+
     Q.o.map(function(o,k){return '<button type="button" class="card qopt'+(s.a[s.i]===k?' on':'')+'" data-act="quizAns" data-v="'+k+'">'+esc(o[0])+'</button>';}).join('')+'</div></div>';}
   else if(s.type==='quizRes'){var L2=lvlInfo(s.lv);
-    h='<div class="quiz center"><span class="muted small">'+(s.manual?'Elige tu nivel con − y +':'Tu nivel aproximado')+'</span><div class="qres'+(L2.name.length>4?' long':'')+'">'+esc(L2.name)+'</div>'+
+    h='<div class="quiz center"><span class="muted small">'+(s.manual?'Elige tu categoría con Bajar y Subir':'Tu categoría aproximada')+'</span><div class="qres'+(L2.name.length>4?' long':'')+'">'+esc(L2.name)+'</div>'+
     '<p style="margin:12px 0 16px">'+esc(L2.d)+'</p>'+
     '<div class="row qadj"><button class="btn btn-line" data-act="quizAdj" data-v="-1"'+(lvlSnap(s.lv)<=2?' disabled':'')+' aria-label="Bajar una categoría">− Bajar</button><span class="muted small">'+(s.manual?'Elige tu categoría':'¿No te ves? Ajústala')+'</span><button class="btn btn-line" data-act="quizAdj" data-v="1"'+(lvlSnap(s.lv)>=7?' disabled':'')+' aria-label="Subir una categoría">+ Subir</button></div>'+
     '<button class="btn btn-block" style="margin-top:14px" data-act="quizSave"'+(S.busy?' disabled':'')+'>'+(S.busy?'Guardando…':'Guardar: '+lvl(s.lv))+'</button>'+
